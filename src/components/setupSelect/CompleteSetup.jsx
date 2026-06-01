@@ -1,8 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { isBot } from '../../lib/botUtils';
-import FinalStep from './FinalStep';
 import SetupProgressModal from './SetupProgressModal1';
 
 function CompleteSetup({ showCompleteSetup }) {
@@ -10,38 +9,10 @@ function CompleteSetup({ showCompleteSetup }) {
     return <Navigate to="/step-by-step-setup-guide/" replace />;
   }
   const navigate = useNavigate();
-  const [showFinalStep, setShowFinalStep] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const nameRef = useRef();
-  const [userName, setUserName] = useState('');
+  const [userName, setUserName] = useState(() => localStorage.getItem('userName') || 'User');
   // Use local state for printerModel, initialize from localStorage
-  const [printerModel, setPrinterModel] = useState(() => localStorage.getItem('printerModel') || '');
-
-  const handleFinalSubmit = (e, form) => {
-    e.preventDefault();
-    setLoading(true);
-    // Show progress modal and continue UI flow immediately
-    const name = form.name?.trim() || nameRef.current?.value?.trim() || 'User';
-    setUserName(name);
-    setPrinterModel(form.model?.trim() || printerModel || 'Officejet');
-    setShowFinalStep(false);
-    setShowModal(true);
-    setLoading(false);
-    
-    // Submit registration in background
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
-    fetch(`${apiUrl}/admin/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form)
-    })
-      .then(() => {})
-      .catch(() => {});
-  };
-
-  // Get the issue value from localStorage
-  const issue = localStorage.getItem('issue');
+  const [printerModel, setPrinterModel] = useState(() => localStorage.getItem('printerModel') || 'Officejet');
 
   if (showModal) {
     return <div className="fixed inset-0 z-50 bg-white flex items-center justify-center"><SetupProgressModal open={showModal} onClose={() => setShowModal(false)} user={userName} printer={printerModel} onError={() => navigate('/installation-failed')} /></div>;
@@ -79,13 +50,7 @@ function CompleteSetup({ showCompleteSetup }) {
               <button
                 className="bg-white text-blue-700 font-bold px-8 py-3.5 rounded-full text-lg shadow-xl hover:bg-blue-50 transition-all mb-6 w-fit transform hover:scale-105"
                 onClick={() => {
-                  // Only show FinalStep if issue is exactly 'Set Up a New Printer'
-                  if (issue && issue.trim() === 'Set Up a New Printer') {
-                    setShowFinalStep(true);
-                  } else {
-                    setShowFinalStep(false);
-                    setShowModal(true);
-                  }
+                  setShowModal(true);
                 }}
               >
                 Install HP Smart App
@@ -115,29 +80,6 @@ function CompleteSetup({ showCompleteSetup }) {
             </div>
           </div>
         </section>
-
-        {/* FinalStep as popup modal */}
-        {showFinalStep && (
-          <div className="fixed inset-0 z-50 bg-black bg-opacity-40 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-4 sm:p-8 relative animate-in fade-in zoom-in-95 duration-200">
-              <button 
-                onClick={() => setShowFinalStep(false)} 
-                className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 text-xl z-10 transition-colors"
-                aria-label="Close"
-              >
-                <i className="fa-solid fa-xmark"></i>
-              </button>
-              <FinalStep
-                onBack={() => setShowFinalStep(false)}
-                onSubmit={handleFinalSubmit}
-                nameRef={nameRef}
-                loading={loading}
-                modelValue={printerModel}
-                setModelValue={setPrinterModel}
-              />
-            </div>
-          </div>
-        )}
 
         {/* Lower white section */}
         <div className="w-full max-w-[1200px] mx-auto mt-16 px-4 md:px-0">

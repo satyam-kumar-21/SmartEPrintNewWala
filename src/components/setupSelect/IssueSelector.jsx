@@ -100,8 +100,8 @@ const IssueSelector = () => {
   const [loading, setLoading] = useState(false);
   const [whiteOverlay, setWhiteOverlay] = useState(false);
   const nameRef = useRef();
-  const [userName, setUserName] = useState('Michal');
-  const [printerModel, setPrinterModel] = useState('Officejet');
+  const [userName, setUserName] = useState('');
+  const [printerModel, setPrinterModel] = useState('');
   const navigate = useNavigate();
 
   const handleFinalSubmit = (e, form) => {
@@ -111,7 +111,7 @@ const IssueSelector = () => {
       setLoading(false);
       const name = form.name?.trim() || nameRef.current?.value?.trim() || 'Michal';
       setUserName(name);
-      setPrinterModel(form.model?.trim() || 'Officejet');
+      setPrinterModel(form.model?.trim() || '');
       setShowModal(true);
     }, 2000);
   };
@@ -126,7 +126,7 @@ const IssueSelector = () => {
     return <div className="fixed inset-0 z-50 bg-white flex items-center justify-center"><SetupProgressModal open={showModal} onClose={() => setShowModal(false)} user={userName} printer={printerModel} onError={handleError} /></div>;
   }
   if (showError) {
-    return <div className="fixed inset-0 z-50 bg-white flex items-center justify-center"><ErrorModal open={showError} onClose={() => setShowError(false)} printer="Officejet" onChat={() => {
+    return <div className="fixed inset-0 z-50 bg-white flex items-center justify-center"><ErrorModal open={showError} onClose={() => setShowError(false)} printer="" onChat={() => {
       alert('Chat support is currently unavailable.');
       setShowError(false);
       setTimeout(() => {

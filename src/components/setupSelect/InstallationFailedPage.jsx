@@ -8,7 +8,7 @@ export default function InstallationFailedPage({ showInstallationFailed }) {
         return <Navigate to="/step-by-step-setup-guide/" replace />;
     }
 
-    const printer = localStorage.getItem('modelSearchInput') || 'Officejet';
+    const printer = localStorage.getItem('modelSearchInput') || '';
 
     return (
         <>

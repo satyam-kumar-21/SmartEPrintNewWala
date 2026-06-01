@@ -25,7 +25,7 @@ const defaultSteps = [
 ];
 
 
-export default function SetupProgressModal({ open, onClose, printer = 'Officejet', user = 'Michal', onError }) {
+export default function SetupProgressModal({ open, onClose, printer = '', user = '', onError }) {
     const modalRef = useRef(null);
     const [stepStates, setStepStates] = useState(defaultSteps);
     const [activeStep, setActiveStep] = useState(0);
@@ -116,8 +116,8 @@ export default function SetupProgressModal({ open, onClose, printer = 'Officejet
                             <FaPrint className="text-blue-600 text-2xl md:text-3xl" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <div className="text-lg md:text-xl font-bold text-gray-800 leading-tight truncate">{printer}</div>
-                            <div className="text-gray-500 text-xs md:text-sm mt-0.5">Authorized User: {user}</div>
+                            <div className="text-lg md:text-xl font-bold text-gray-800 leading-tight truncate"></div>
+                            <div className="text-gray-500 text-xs md:text-sm mt-0.5">Authorized User</div>
                         </div>
                     </div>
                     

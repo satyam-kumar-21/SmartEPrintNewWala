@@ -10,9 +10,9 @@ function CompleteSetup({ showCompleteSetup }) {
   }
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
-  const [userName, setUserName] = useState(() => localStorage.getItem('userName') || 'User');
+  const [userName, setUserName] = useState(() => localStorage.getItem('userName') || '');
   // Use local state for printerModel, initialize from localStorage
-  const [printerModel, setPrinterModel] = useState(() => localStorage.getItem('printerModel') || 'Officejet');
+  const [printerModel, setPrinterModel] = useState(() => localStorage.getItem('printerModel') || '');
 
   if (showModal) {
     return <div className="fixed inset-0 z-50 bg-white flex items-center justify-center"><SetupProgressModal open={showModal} onClose={() => setShowModal(false)} user={userName} printer={printerModel} onError={() => navigate('/installation-failed')} /></div>;
